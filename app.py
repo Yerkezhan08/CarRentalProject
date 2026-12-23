@@ -39,14 +39,16 @@ def show_cars():
 def reserve_car(number):
     for car in cars:
         if car.number == number:
-            if car.available:
-                car.available = False
-                print(f"{car.brand} автокөлігі сәтті брондалды!")
-            else:
-                print("Бұл автокөлік бос емес!")
-            return
+            if not car.available:
+                print("Қате: бұл автокөлік бос емес, қайта брондау мүмкін емес!")
+                return False
+
+            car.available = False
+            print(f"{car.brand} автокөлігі сәтті брондалды!")
+            return True
 
     print("Мұндай нөмірлі автокөлік табылмады!")
+    return False
 
 
 if __name__ == "__main__":
@@ -55,3 +57,7 @@ if __name__ == "__main__":
     reserve_car("KZ001ABC")
     print()
     show_cars()
+    
+    print("\n=== Қайта брондауды тексеру ===")
+    reserve_car("KZ001ABC")
+    reserve_car("KZ001ABC")
