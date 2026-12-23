@@ -20,5 +20,22 @@ def show_cars():
         print(f"{car.number} | {car.brand} | {status}")
 
 
+def reserve_car(number):
+    for car in cars:
+        if car.number == number:
+            if car.available:
+                car.available = False
+                print(f"{car.brand} автокөлігі сәтті брондалды!")
+            else:
+                print("Бұл автокөлік бос емес!")
+            return
+
+    print("Мұндай нөмірлі автокөлік табылмады!")
+
+
 if __name__ == "__main__":
+    show_cars()
+    print("\n=== Брондау ===")
+    reserve_car("KZ001ABC")
+    print()
     show_cars()
