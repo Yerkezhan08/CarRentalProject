@@ -43,7 +43,7 @@ def reserve_car(number):
                 car.available = False
                 print(f"{car.brand} автокөлігі сәтті брондалды!")
             else:
-                print("Бұл автокөлік бос емес!")
+                print("Автокөлікті жалға алу мүмкін емес!")
             return
 
     print("Мұндай нөмірлі автокөлік табылмады!")
